@@ -1,8 +1,8 @@
-{
+﻿{
   "manifest_version": 3,
   "name": "RTL Chat for ZCode",
-  "version": "0.2.3",
-  "description": "راست‌به‌چین کردن پیام‌ها، ترنسکریپت و کامپوزر فارسی در ZCode Desktop",
+  "version": "0.3.0",
+  "description": "ط±ط§ط³طھâ€Œط¨ظ‡â€Œع†غŒظ† ع©ط±ط¯ظ† ظ¾غŒط§ظ…â€Œظ‡ط§طŒ طھط±ظ†ط³ع©ط±غŒظ¾طھ ظˆ ع©ط§ظ…ظ¾ظˆط²ط± ظپط§ط±ط³غŒ ط¯ط± ZCode Desktop",
   "content_scripts": [
     {
       "matches": ["<all_urls>", "file:///*"],

@@ -45,14 +45,24 @@ function findRemote(src) {
 }
 
 function findReady(src) {
-  const m = src.match(/([A-Za-z_$][\w$]*)\.whenReady\(\)\.then\(async\(\)=>\{/)
-  return m ? { appVar: m[1], anchor: m[0], index: m.index } : null
+  // Find the whenReady callback that also contains defaultSession (the main app init)
+  const re = /([A-Za-z_$][\w$]*)\.whenReady\(\)\.then\(async\(\)=>\{/g
+  let m
+  while ((m = re.exec(src)) !== null) {
+    const window = src.slice(m.index, m.index + 4000)
+    if (/([A-Za-z_$][\w$]*)\.defaultSession\./.test(window)) {
+      return { appVar: m[1], anchor: m[0], index: m.index }
+    }
+  }
+  // fallback: return first match
+  const first = src.match(/([A-Za-z_$][\w$]*)\.whenReady\(\)\.then\(async\(\)=>\{/)
+  return first ? { appVar: first[1], anchor: first[0], index: first.index } : null
 }
 
 // The Electron module (defaultSession.loadExtension) is used right inside
 // the whenReady callback, so its current name is read from there.
 function findSessionVar(src, fromIndex) {
-  const window = src.slice(fromIndex, fromIndex + 2000)
+  const window = src.slice(fromIndex, fromIndex + 4000)
   const m = window.match(/([A-Za-z_$][\w$]*)\.defaultSession\./)
   return m ? m[1] : null
 }
